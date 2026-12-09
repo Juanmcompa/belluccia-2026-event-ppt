@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Fin de cursada D326 — qué nos dijeron</title>
+<style>
+@font-face{font-family:"Archivo";font-style:normal;font-display:swap;font-weight:100 900;font-stretch:62% 125%;src:url("assets/fonts/archivo-latin-wdth-normal.woff2") format("woff2")}
+@font-face{font-family:"Chivo Mono";font-style:normal;font-display:swap;font-weight:400;src:url("assets/fonts/chivo-mono-latin-400-normal.woff2") format("woff2")}
+@font-face{font-family:"Chivo Mono";font-style:normal;font-display:swap;font-weight:700;src:url("assets/fonts/chivo-mono-latin-700-normal.woff2") format("woff2")}
+</style>
+<style>
+:root{--bg:#f5f3ee;--surface:#fff;--surface2:#ebe8e0;--ink:#151513;--ink2:#56544e;--ink3:#85827a;--line:#d9d5ca;--line2:#bdb8ab;--accent:#d2420f;--on-accent:#fff;--warn:#b3261e;--sans:"Archivo","Helvetica Neue",Arial,sans-serif;--mono:"Chivo Mono",ui-monospace,"SF Mono",Menlo,Consolas,monospace;--bar:56px;--r:6px;--gut:clamp(16px,4vw,48px)}
+@media (prefers-color-scheme:dark){:root{--bg:#121211;--surface:#1c1c1a;--surface2:#262623;--ink:#f3f1ea;--ink2:#b7b4ab;--ink3:#85827a;--line:#2f2e2b;--line2:#4a4843;--on-accent:#0c0c0b;--warn:#ff8a80;--accent:#e2531f}}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.5 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+h1,h2,h3,p,ul,ol,figure{margin:0}
+ol,ul{padding:0;list-style:none}
+select,input[type=search]{font:inherit;padding:7px 10px;border:1px solid var(--line2);border-radius:var(--r);background:var(--surface);color:var(--ink);max-width:100%}
+.mono{font:400 12.5px var(--mono);color:var(--ink2)}
+.lbl{font:700 11px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--ink2)}
+.legend{font-size:13px;color:var(--ink2)}
+.empty{color:var(--ink2);font-style:italic}
+
+/* barra */
+.bar{position:fixed;inset:0 0 auto 0;height:var(--bar);z-index:20;display:flex;align-items:center;gap:12px;padding:0 var(--gut);background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.bar__brand{display:flex;align-items:center;gap:8px;font:700 13px var(--mono);text-transform:uppercase;letter-spacing:.06em;white-space:nowrap}
+.bar__brand i{width:10px;height:10px;border-radius:50%;background:var(--accent)}
+.temas{display:flex;gap:4px;margin-inline:auto;overflow-x:auto;scrollbar-width:none;max-width:100%}
+.temas::-webkit-scrollbar{display:none}
+.temas a{display:flex;align-items:center;gap:6px;height:34px;padding:0 12px;white-space:nowrap;border:1px solid var(--line);border-radius:99px;font-weight:600;font-size:14px;color:var(--ink2);text-decoration:none}
+.temas a[aria-current="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.temas a b{font:700 11px var(--mono);opacity:.7}
+.bar__tools{display:flex;align-items:center;gap:8px;white-space:nowrap}
+
+/* secciones */
+.slide{padding:calc(var(--bar) + clamp(28px,6vh,60px)) var(--gut) clamp(40px,7vh,70px);border-bottom:1px solid var(--line)}
+.wrap{max-width:1180px;margin:0 auto;display:flex;flex-direction:column;gap:clamp(18px,3vh,28px)}
+.kicker{font:700 12px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--ink2);display:flex;align-items:center;gap:6px}
+.kicker::before{content:"";width:10px;height:10px;background:var(--accent);border-radius:50%}
+h2{font-size:clamp(30px,4.4vw,52px);line-height:1.02;font-weight:800;font-stretch:72%;letter-spacing:-.01em;text-transform:uppercase;text-wrap:balance}
+h3{font-size:20px;line-height:1.2;font-weight:700;font-stretch:85%}
+.tldr{font-size:clamp(16px,1.6vw,19px);line-height:1.4;max-width:780px;text-wrap:pretty}
+.sub{font:700 12px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--ink2);padding-top:14px;border-top:1px solid var(--line)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:18px;display:grid;gap:10px;align-content:start}
+.card h3{font-size:22px;font-weight:800;font-stretch:68%;text-transform:uppercase;line-height:1.05}
+
+/* donas */
+.donas{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.dona{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:14px;display:grid;justify-items:center;gap:8px;text-align:center;font-size:13.5px}
+.dona svg{width:110px;height:110px}
+.dona .p{font:800 22px var(--sans);font-stretch:70%}
+
+/* barras horizontales */
+.hb{display:grid;gap:6px}
+.hb .r{display:grid;grid-template-columns:minmax(120px,1.1fr) 2fr 46px;gap:10px;align-items:center;font-size:14px}
+.hb .tr{height:14px;background:var(--surface2);border-radius:2px;overflow:hidden;display:flex}
+.hb .tr i{display:block;height:100%}
+.hb .v{font:700 13px var(--mono);text-align:right}
+.leg{display:flex;gap:10px;flex-wrap:wrap;font:400 12px var(--mono);color:var(--ink2)}
+.leg span{display:flex;align-items:center;gap:4px}
+.leg span i{width:12px;height:12px;display:inline-block;border-radius:2px}
+
+/* tags y listas */
+.tags{display:flex;flex-wrap:wrap;gap:8px}
+.tag{border:1px solid var(--line2);border-radius:999px;padding:6px 12px;font-size:14px;background:var(--surface)}
+.tag em{font-style:normal;font:700 12px var(--mono);margin-left:6px;color:var(--accent)}
+.msgs{display:grid;gap:10px}
+.msg{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:14px 16px;font-size:15px;white-space:pre-wrap}
+.msg small{display:block;font:400 11.5px var(--mono);color:var(--ink3);margin-top:6px}
+.quotes{display:grid;gap:8px}
+.q{border-left:3px solid var(--accent);padding:4px 10px;font-size:14.5px;white-space:pre-wrap}
+.q small{display:block;font:400 11.5px var(--mono);color:var(--ink3)}
+.doc-main{border-top:6px solid var(--ink)}
+
+/* comparación de comisiones */
+.cmp .r{display:grid;grid-template-columns:minmax(160px,1.2fr) 2fr;gap:10px;align-items:center;font-size:14px}
+.cmp .pair{display:grid;gap:4px}
+.cmp .pair div.t{height:12px;background:var(--surface2);border-radius:2px;overflow:hidden}
+.cmp .pair div.t i{display:block;height:100%}
+.cmp .pair .c1 i{background:var(--ink)}
+.cmp .pair .c2 i{background:var(--accent)}
+.cmp .pair span{font:700 12px var(--mono)}
+
+
+.cmprow{display:grid;grid-template-columns:minmax(160px,1.2fr) 2fr;gap:10px;align-items:center;font-size:14px}
+.pair{display:grid;gap:4px}
+.barrow{display:flex;gap:8px;align-items:center}
+.bt{flex:1;height:12px;background:var(--surface2);border-radius:2px;overflow:hidden}
+.bt i{display:block;height:100%}
+@media(max-width:640px){
+  :root{--bar:52px}
+  .bar{gap:8px;padding:0 12px}
+  .bar__brand{display:none}
+  .bar__tools select{max-width:140px;font-size:13px;padding:5px 8px}
+  .temas{margin-inline:0}
+  .temas a{height:30px;padding:0 10px;font-size:13px}
+  .slide{padding:calc(var(--bar) + 22px) 16px 40px}
+  .wrap{gap:18px}
+  h2{font-size:30px}
+  .tldr{font-size:15px}
+  .card{padding:14px}
+  .card h3{font-size:18px}
+  .donas{grid-template-columns:1fr 1fr;gap:10px}
+  .dona{padding:10px}
+  .dona svg{width:88px;height:88px}
+  .dona .p{font-size:18px}
+  .hb .r{grid-template-columns:1fr auto;gap:4px 8px;font-size:13px}
+  .hb .r>div:nth-child(2){grid-column:1/-1;order:3}
+  .hb .r>div:nth-child(3){order:2}
+  .cmprow{grid-template-columns:1fr;gap:6px}
+  .grid2,.grid3{grid-template-columns:1fr}
+  .msg,.q{font-size:14px}
+  footer{padding:24px 16px 40px}
+}
+
+
+.leyenda{display:flex;flex-wrap:wrap;gap:10px;align-items:center;font:700 13px var(--mono);margin-bottom:6px}
+.leyenda span{display:flex;align-items:center;gap:4px}
+.leyenda span:empty{display:none}
+.leyenda i{display:inline-block;width:18px;height:18px;border-radius:3px;border:1px solid var(--line2)}
+.leyenda .nota{font-weight:400;color:var(--ink2);margin-left:auto}
+.frow{display:grid;grid-template-columns:minmax(150px,1.1fr) 2.6fr 40px;gap:12px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}
+.frow:first-of-type{border-top:0}
+.fl{font-size:15px;font-weight:600}
+.fb{display:flex;height:34px;border-radius:4px;overflow:hidden;border:1px solid var(--line2)}
+.fb .seg{display:flex;align-items:center;justify-content:center;font:700 14px var(--mono);min-width:0}
+.fa{font:800 20px var(--sans);text-align:right;font-stretch:70%}
+@media(max-width:640px){.frow{grid-template-columns:1fr 40px;gap:6px 10px}.frow .fb{grid-column:1/-1;order:3}.leyenda .nota{margin-left:0;width:100%}}
+
+
+.tagm{display:inline-block;font:700 10.5px var(--mono);letter-spacing:.04em;text-transform:uppercase;border:1px solid var(--line2);border-radius:3px;padding:1px 5px;margin-left:6px;color:var(--ink2);vertical-align:2px}
+.ext{grid-column:1/-1;display:flex;justify-content:space-between;gap:12px;font:400 12px var(--mono);color:var(--ink2)}
+.frow{grid-template-columns:minmax(150px,1.1fr) 2.6fr 40px!important}
+.frow .ext{grid-column:1/-1}
+
+footer{padding:30px var(--gut) 50px;color:var(--ink2);font-size:13px}
+
+@media(max-width:980px){.grid2,.grid3{grid-template-columns:1fr}}
+@media(max-width:620px){.bar__tools label{display:none}.temas a span{display:none}.hb .r{grid-template-columns:1fr 2fr 40px}}
+</style>
+</head>
+<body>
+
+<header class="bar">
+  <div class="bar__brand"><i></i>D326 · Encuesta</div>
+  <nav class="temas" id="nav">
+    <a href="#s-alumnos" data-s="s-alumnos"><b>01</b><span>Sobre los alumnos</span></a>
+    <a href="#s-cursada" data-s="s-cursada"><b>02</b><span>Sobre la cursada</span></a>
+    <a href="#s-tps" data-s="s-tps"><b>03</b><span>Sobre los TPs</span></a>
+    <a href="#s-profes" data-s="s-profes"><b>04</b><span>Comisiones y profes</span></a>
+    <a href="#s-marco" data-s="s-marco"><b>05</b><span>Quién te marcó</span></a>
+    <a href="#s-mensajes" data-s="s-mensajes"><b>06</b><span>Mensajes</span></a>
+  </nav>
+  <div class="bar__tools">
+    <label class="lbl" for="fcom">Comisión</label>
+    <select id="fcom"></select>
+  </div>
+</header>
+
+<main>
+
+<!-- 01 · Sobre los alumnos -->
+<section class="slide" id="s-alumnos">
+  <div class="wrap">
+    <div class="kicker">01 · Sobre los alumnos</div>
+    <h2>Quiénes<br>respondieron</h2>
+    <p class="tldr" id="alumnos-resumen"></p>
+    <div class="donas" id="donas-alumnos"></div>
+    <div class="grid2">
+      <div class="card"><h3>Tiempo que pudieron dedicar en casa</h3><div id="h-tiempo" class="hb"></div></div>
+      <div class="card"><h3>Notas que recibieron</h3><div id="h-notas" class="hb"></div></div>
+    </div>
+    <div class="card"><h3>¿Trabajan en algo de diseño?</h3><div id="h-diseno" class="hb"></div></div>
+    <div class="card"><h3>Lo que más les costó</h3><div id="h-problema" class="hb"></div></div>
+  </div>
+</section>
+
+<!-- 02 · Sobre la cursada -->
+<section class="slide" id="s-cursada">
+  <div class="wrap">
+    <div class="kicker">02 · Sobre la cursada</div>
+    <h2>Cómo fue<br>la cursada</h2>
+    <p class="tldr">Cada fila es una pregunta. Los colores muestran cuántas personas eligieron cada valor del 1 al 5. El número a la derecha es el promedio.</p>
+    
+    <div class="card" id="likert-cursada"></div>
+  </div>
+</section>
+
+<!-- 03 · Sobre los TPs -->
+<section class="slide" id="s-tps">
+  <div class="wrap">
+    <div class="kicker">03 · Sobre los TPs</div>
+    <h2>Qué les gustó<br>y qué no</h2>
+    <div class="grid2">
+      <div class="card"><h3>TP que más les gustó</h3><div id="h-tp-mas" class="hb"></div></div>
+      <div class="card"><h3>TP que menos les gustó</h3><div id="h-tp-menos" class="hb"></div></div>
+    </div>
+    <div class="card"><h3>Cómo se sintieron con sus entregas</h3><div id="likert-tps"></div></div>
+    <div class="grid2">
+      <div class="card"><h3>Qué habría ayudado a llegar a mejores entregas</h3><div id="h-ayuda" class="hb"></div></div>
+      <div class="card"><h3>Qué temas les hubiera gustado tratar</h3><div id="lista-temas" class="quotes"></div></div>
+    </div>
+    <div class="card"><h3>Qué querrían hacer además</h3><div id="lista-extra" class="quotes"></div></div>
+  </div>
+</section>
+
+<!-- 04 · Comisiones y profes -->
+<section class="slide" id="s-profes">
+  <div class="wrap">
+    <div class="kicker">04 · Comisiones y profes</div>
+    <h2>Cómo se sintió<br>cada comisión</h2>
+    <div class="card cmp" id="cmp-comisiones"></div>
+    <div class="grid2">
+      <div class="card"><h3>Comisión Caro, Joaco y Juli</h3><div id="com1" class="quotes"></div></div>
+      <div class="card"><h3>Comisión Lean, Tincho y Chiara</h3><div id="com2" class="quotes"></div></div>
+    </div>
+    <div class="card"><h3>Qué opinan del JTP</h3><div id="jtp" class="quotes"></div></div>
+    <div class="sub">Cada docente</div>
+    <div class="grid3" id="profes"></div>
+  </div>
+</section>
+
+<!-- 05 · Quién te marcó -->
+<section class="slide" id="s-marco">
+  <div class="wrap">
+    <div class="kicker">05 · Quién te marcó</div>
+    <h2>Quién te<br>marcó más</h2>
+    <p class="tldr">Cada persona eligió un docente. Acá está la cantidad de votos y lo que escribieron al elegirlo.</p>
+    <div class="card"><h3>Votos por docente</h3><div id="h-marco" class="hb"></div></div>
+    <div id="marco-detalle" class="grid2"></div>
+  </div>
+</section>
+
+<!-- 06 · Mensajes -->
+<section class="slide" id="s-mensajes">
+  <div class="wrap">
+    <div class="kicker">05 · Mensajes</div>
+    <h2>Lo que les<br>quisieron decir</h2>
+    <div class="msgs" id="mensajes"></div>
+  </div>
+</section>
+
+</main>
+<footer>Datos: formulario de fin de cursada, 22 respuestas. Planilla original en Google Sheets.</footer>
+
+<script>
+const DATA = {"headers": ["Marca temporal", "¿Trabajás?", "En caso afirmativo, ¿en algo relacionado al diseño?", "Si comparás tu formación en marzo con tu situación actual, considerás que tu aprendizaje en el taller fue:", "El tiempo que le pudiste dedicar en tu casa fue:", "Las notas que recibiste fueron:", "En general después de las clases y correcciones del taller:", "Si tuvieras que decir cual de todos estos es tu mayor problema para hacer mejor los ejercicios:", "El clima en el taller te resultó:", "Si pudieras retroceder en el tiempo hasta el día de la inscripción", "¿Qué te pareció el año de cursada en general?", "La exigencia general de la cátedra te pareció:", "Los contenidos de las clases teóricas y material compartido fueron:", "El tiempo en el taller:", "¿Qué te pareció el nivel de dificultad de los ejercicios realizados?", "¿Qué tanto te ayudó haber cursado otras materias previo a DG3?", "¿Qué tan claras fueron las pautas y objetivos de los trabajos durante la cursada?", "¿Qué tan interesantes te resultaron los TPs realizados?", "¿Qué te pareció la comunicación/soporte a nivel cátedra sobre los entregables? (Whatsapp, mail, campus)", "¿Cuál es el TP que MÁS te gustó?", "¿Cuál es el TP que MENOS te gustó?", "¿Qué tema o ejercicio te hubiese gustado tratar en el taller?", "¿Qué temas y ejercicios que no se dan en la cátedra te gustaría tratar y hacer para completar tu formación? ¿Qué otras sugerencias quisieras darnos?", "¿Qué tan contento estás con tus entregas este año?", "¿Qué crees qué hubiera ayudado a llegar a mejores entregas?", "¿Qué tan probable es que subas alguna de tus entregas a tu portfolio?", "¿De cuál comisión participaste este año?", "¿Cómo calificarías el desempeño de los docentes de tu comisión?", "¿Qué tanto te sirvió conocer los fuertes de cada uno de los profes (expertx en UX, expertx en motion, etc.)?", "¿Qué tanto te siriveron las teorícas a cargo de los docentes?", "¿Qué tanto te siriveron las charlas con referentes?", "¿Qué tanto te gustaría seguir en contacto con tus docentes al terminar la cursada?", "¿Alguna recomendación final que quieras hacernos sobre la cátedra a nivel general?", "¿Alguna recomendación final que quieras hacernos sobre tu comisión?", "¿Alguna recomendación final que quieras hacerle al JTP para tener en cuenta a futuro?", "¿Quién fue el profe que más te marcó este año?", "¿Porqué?", "Espacio para mensajes para los profes <3"], "rows": [["4/12/2026 11:02:03", "Sí", "Si", "1", "2", "2", "2", "No pudiste dedicarle el tiempo necesario", "1", "Te volverías a anotar", "5", "1", "4", "2", "4", "5", "5", "4", "5", "TP2 - Web", "TP0 - Banner", "alguna temática un poco más distinta para eventos", "me parece que todos están geniales", "3", "más tiempo de mi parte, los tiempos pactados puestos por la cátedra están bien ", "5", "Comisión Caro, Joaco y Juli", "5", "4", "4", "5", "4", "", "capos", "capo", "Lean", "porque al no ser de mi comisión no lo conocía y me sorprendió el buen acompañamiento y buena predisposición en todo momento", "Primera vez que curso una materia donde todos los docentes son muy genios e incluso los ayudantes actúan como docentes <3"], ["4/12/2026 11:02:33", "Sí", "Si", "2", "3", "5", "2", "No pudiste dedicarle el tiempo necesario", "1", "Te volverías a anotar", "4", "3", "4", "3", "3", "3", "2", "4", "4", "TP3 - UX/UI", "TP0 - Banner", "-", "-", "4", "Nada, soy perfecto y mi entrega también.", "4", "Comisión Caro, Joaco y Juli", "5", "3", "4", "3", "4", "Tengo una sola queja en todo el año y es que me paso en dos trabajos que venia muy bien e incluso no me daban tantos cambios a lo que iba llevando o en las preentregas, y me termino quedando una nota bastante mas baja de lo que esperaba lo cual me dejaba un poco impactado al no esperarlo. En especial en este ultimo!", "Capos los 3, capaz algunas de las clases virtuales un toque aburridas pero es lo normal.", "Chad.", "Joaco", "Los 3 unos fenomenos, pero Joaco fue el mas cercano y siempre lo molestabamos para pedirle ayuda. Correciones claras y copado, lastima lo bostero. Perdon por no darte una remera de Botanicools.", "La verdad que todos muy copados. GENIOS!"], ["4/12/2026 11:04:13", "Sí", "Cerca", "4", "2", "2", "4", "No entendiste bien las correcciones en el taller", "1", "No te volverías a anotar", "3", "5", "2", "2", "3", "5", "3", "5", "5", "TP4 - Evento", "TP2 - Web", "web SIN IA", "algo mas experimental", "2", "Comunicación más clara., mas libertad ", "5", "Comisión Caro, Joaco y Juli", "4", "5", "4", "3", "5", "En la expo se escucharon muchos comentarios de \"que aburrido\" y coincido. Este año solo aprendi a promptear, no aprendi nada practico que me pueda ayudar en mi laburo", "Subanle el sueldo a caro", "Mucho claude. claude comete errores y nos enreda a nosotros", "Caro", "Sus correcciones eran un faro de esperanza", "Gracias por hacer este año menos insufrible "], ["4/12/2026 11:05:01", "Sí", "Si", "3", "3", "3", "4", "No entendiste bien las correcciones en el taller", "3", "No te volverías a anotar", "2", "3", "2", "4", "3", "4", "1", "5", "3", "TP3 - UX/UI", "TP4 - Evento", "Considero que estan bien las tematicas elegidas", "Siento que las tematicas estan bien y son acordes al mercado labloral.", "3", "Comunicación más clara., Más clases especiales por temas.", "5", "Comisión Caro, Joaco y Juli", "4", "2", "3", "4", "3", "Regular el uso de IA en los TP'S, si bien comprendo que es una herramienta que forma parte de nuestra cotidianidad hoy en día siento que muchos TPs que aprobaban tenian cierta estetica IA que no se que tanto le aporta al alumno. Por otro lado ser mas claros con el estilo al que apuntan.", "", "", "Caro", "Su energía, lo comprometida que estaba y como intentaba potenciar a todos.", "Gracias por la buena onda durante todo el año y por la predisposición a responder dudas e intentar corregir a todos. También por acordarse los nombres y estar al pendiente de nosotros. "], ["4/12/2026 11:07:43", "Sí", "Si", "2", "3", "3", "2", "No pudiste dedicarle el tiempo necesario", "1", "Te volverías a anotar", "4", "3", "4", "3", "4", "3", "2", "5", "5", "TP2 - Web", "TP0 - Banner", "Temáticas más atractivas para el tp de web", "Creo que algo de mkt podría servir ", "4", "Más referentes por parte de la cátedra.", "5", "Comisión Lean, Tincho y Chiara", "5", "5", "5", "4", "4", "Quizás las teóricas de Luciano que sean al toque arrancamos los tps y no pasadas ya dos semanas así estamos en sintonía!", "De momento la mejor comí de belluccia ( comí 1)", "Excelente todo!", "Lean", "Super claro para dar sus devoluciones ", "Todo el equipo docente fue excelente! De momento de los 3 niveles, nivel 3 fue el mejor equipo docente "], ["4/12/2026 11:12:24", "Sí", "Si", "1", "2", "3", "1", "No pudiste dedicarle el tiempo necesario", "1", "Te volverías a anotar", "5", "4", "5", "3", "4", "3", "5", "5", "5", "TP4 - Evento", "TP0 - Banner", "creo q ninguno", "si tengo q decir algo diria diseñar un juego de mesa, pero la verdad que todo el año los trabajos fueron excelentes, y siento que aprendi demasiado", "5", "Más charlas de especialistas.", "5", "Comisión Caro, Joaco y Juli", "5", "5", "5", "5", "5", "Amo belluccia, no tengo nada para recomendar . los trabajos son buenisimos, el clima de la cursada tambien y, a pesar de ser trabajos intensos, la pasas re bien con todos", "Nada, la mejor comision q me pudo haber tocado. aguante la comi dossssss <3", "Tampoco, ninguna. Siempre estuviste ahi presente por si alguno necesitaba una correcion extra, dando las bajadas. Se re agradece todooooo ", "Joaco", "Me toco de padrino para el jury y estuvo re presente en cada clase. Y durante toda la cursada siempre con buena onda, dando buenas correcciones que te ayudaban una banda y con la mejor de las ondas", "Agradecerles por estar en cada clase a pesar de la situacion, por ponerle siempre la mejor de las ondas y quedarse hasta pasada las 11 si era necesario para corregir a todos. \nGracias por la buena onda, las correcciones 10/10 que nos hacian siempre. \nMe llevo un aprendizaje enorme por parte de ellos. \nOjala seguirnos cruzandonos por ahi (nunca soltar). Los quieroooo <3333"], ["4/12/2026 11:13:58", "No", "", "1", "1", "2", "2", "No pudiste dedicarle el tiempo necesario", "1", "Te volverías a anotar", "4", "3", "5", "4", "3", "4", "5", "4", "5", "TP3 - UX/UI", "TP1 - Packaging", "Me gustaron todos los ejercicios menos el de packaging pero por mis gustos personales. Capaz agregaría otro de ux o marca. Uno de marca pero distinto al TP de evento, más tranqui o con otro enfoque.", "Estaría bueno aplicar más la IA. Y eso que son una cátedra que reeee aplican IA. Me encantó aprender a usar Claude para el TP de web y estaría bueno que para los otros TPs nos den herramientas para usar la IA. Por ejemplo edición de videos para el último TP o el de UX UI. Juanma es un capo y aprendí mucho de IA con sus teóricas. Creo que se puede aplicar en todos los trabajos.", "4", "Más tiempo., Más clases especiales por temas.", "5", "Comisión Lean, Tincho y Chiara", "4", "5", "4", "5", "5", "", "A veces me sorprendí con las devoluciones de los TP. Cosas que capaz llevaba todas las clases y me decían que estaban ok, después en la corrección final me decía que podría haber mejorado. Creo que por tema o grupitos las correcciones serían más detalladas o personales ", "Muy buenas las teóricas y lanzamientos de TP. Yo soy muy organizada y me hubiese gustado un calendario de que íbamos a hacer en cada clase o tener desde la primera clase la fecha de entrega jijiji. En Dg2 Belluccia lo hacen y me gustaba mucho. Sos capo Juanma!!! Gracias ❤️", "Joaco", "No estaba en su comí pero siempre tenía mucha buena onda, una sonrisa y ganas de responder consultas. Capoooo joaco", ""], ["4/12/2026 11:16:36", "Sí", "Si", "1", "2", "5", "4", "No entendiste bien las correcciones en el taller", "1", "Te volverías a anotar", "5", "5", "5", "3", "4", "5", "5", "5", "5", "TP1 - Packaging", "TP2 - Web", "Más packaging", "Más packaging y no tanto ux/ui ", "4", "Más tiempo., Más referentes por parte de la cátedra., Comunicación más clara., Más clases especiales por temas., Que sean más claros diciendo que algo no va y pasar a otra cosa,ñ", "5", "Comisión Lean, Tincho y Chiara", "4", "5", "5", "5", "3", "Son re buenos todos, agradezco eso!!! Tuve que ponerme pesada a lo último preguntando a fondo porque no le enganchaba la mano al trabajo, quizás tienen que ser más claros. Muchas veces pensé que iba encaminada y al final no, o al final algo les gustaba y no lo lograba captar. Un poco siento que terminé diseñando para que les guste y dejé de lado el criterio propio pero agradezco igualmente que aprendí un montonazo y siempre estuvieron dispuestos a ayudar.", "Algunas clases me sentía muy perdida pero siempre que me acercaba me ayudaron. Los tres unos genios, Chiari gracias por cada aliento, me salvaste de crisis muchas veces. Tincho como te dije te fuiste soltando y muchas veces dijiste las palabras justas para terminar de hacer el click y se agradece. Lean casi siempre me costaba entender si te parecía que mi trabajo iba encaminado, pero al mismo tiempo muy claro cuando te preguntaba y muy buenas ideas y sugerencias. Gracias a los tres por todo!", "Confirmo: el mejor jtp que vas a tener en toda la carrera. Gracias!", "Juanma", "Con una tranquilidad y calma me decía que lo que tenía no estaba bien PERO había solución. Cada vez que fui a corregir con él me fui motivada y la cabeza pensando a mil ideas que había tirado. Ideas buenísimas en cuestión de segundos. Siempre destacó cosas buenas de mis trabajos más allá de si en general iban bien o no, y eso me daba seguridad de no pensar que tenía que dejar todo. ", "Los voy a extrañar y son todos re buenos, sufrí un poco la cursada pero por lo menos sabía que había buena onda por parte de ustedes. Sigan divirtiéndose "], ["4/12/2026 11:23:54", "No", "", "1", "1", "2", "2", "No entendiste bien los enunciados de los ejercicios ni sus objetivos", "1", "Te volverías a anotar", "5", "3", "5", "3", "4", "5", "4", "5", "5", "TP4 - Evento", "TP0 - Banner", ".", ".", "5", "Más clases especiales por temas.", "5", "Comisión Lean, Tincho y Chiara", "5", "4", "5", "4", "5", "", "", "", "Lean", "Mucha paciencia con todos y buena onda a la hora de corregir. ", ""], ["4/12/2026 11:26:33", "Sí", "Si", "1", "3", "2", "1", "No pudiste dedicarle el tiempo necesario", "1", "Te volverías a anotar", "4", "4", "5", "4", "4", "5", "4", "5", "5", "TP1 - Packaging", "TP3 - UX/UI", "Diseño editorial", "Quizás sumar algo más de ilustración, animación, motion graphics y audiovisual", "4", "Más tiempo.", "5", "Comisión Lean, Tincho y Chiara", "5", "4", "5", "5", "5", "", "", "", "Caro", "Porque el TP1 fue mi favorito del año y en el que mejor me fue. Me tocó corregirlo varias veces con Caro y me re ayudó para llegar a buen puerto.", "Muchísimas gracias a todo el equipo docente por su trabajo y por la buena onda. Se nota que son expertos y que aman su carrera. Todos me hicieron sentir acompañada durante toda la cursada. Felices y merecidas vacaciones. Les deseo todo lo mejor, los quiero <3"], ["4/12/2026 11:33:03", "Sí", "Cerca", "1", "1", "2", "1", "No pudiste dedicarle el tiempo necesario", "1", "Te volverías a anotar", "5", "3", "5", "4", "3", "5", "5", "5", "5", "TP2 - Web", "TP0 - Banner", "Tener algún enfoque más a “qué valor agrega mi trabajo” . Quizá pensando en potenciales métricas de negocio o posicionamiento, si hago mi web busco que suba “x tasa de clicks” o que aparezca más veces en la web y como lograrlo. Un escalón más allá del diseño, sería como impacta lo que diseño", "-", "4", "Iba a poner más tiempo pero no de la cátedra (los considero bien) sino personales !", "4", "Comisión Caro, Joaco y Juli", "5", "5", "5", "4", "4", "La volvería a elegir , realmente creo que se adapta a lo que vemos hoy en día y es lo que más llama la atencion. Los profes están muy metidos en la realidad porque trabajan o conocen de eso y se nota mucho en el mensaje que dan a los alumnos . Creo que tiene un camino muy acertado a donde apuntar y en cómo hacerlo ", "Muy buena. Posiblemente de los profesores que más aprendí en la carrera. Supieron complementarse muy bien cada uno con su rol con muchas ganas de transmitir conocimiento y comprometidos porque se notaba que conocían a sus alumnos. Todas las charlas eran muy personalizadas para cada uno, sabían el fuerte de cada uno y cómo orientarnos a lograr los objetivos. Me voy muy contento ", "Un crack, atento y presente las veces que me tocó ver algún TP con él fue muy clave marcando donde tocar el TP y donde ya estaba resuelto. Lo único (quizá es muy mío) en la era de TikTok alguna teórica o explicación de TP / ppt se termina haciendo muy larga ", "Caro", "Creo que es la que mejor supo balancear el rol de policía buena y policía mala. Es muy clara cuando algo no funciona y explicando los por qué , lo sabe transmitir para no frustrarte o trabarte sino que te deja con ganas de llegar a casa y corregir. Es muy rápida para darse cuenta de lo que funciona y por qué , me gusta de ella que te plantea muchos escenarios donde estaría tu trabjo y de mínima te hace darte cuenta si está funcionando. Además muy buena onda (como todos)", "Genios!"], ["4/12/2026 11:34:51", "Sí", "No", "1", "2", "2", "1", "No pudiste dedicarle el tiempo necesario", "1", "Te volverías a anotar", "5", "3", "5", "5", "3", "3", "4", "5", "5", "TP4 - Evento", "TP1 - Packaging", "crear una identidad de marca desde cero", ".", "3", "Más tiempo., Más clases y teóricas generales., Más clases especiales por temas.", "5", "Comisión Lean, Tincho y Chiara", "5", "5", "5", "5", "5", "A veces me confundía, porque no entendía el criterio con el que corregían algunas cosas, como por ejemplo el último trabajo práctico que el kv tenía que ser claro y no lleno de cosas, a varios le corregían eso, pero a otros como que estaba y eso siento que a veces confunde porque capaz no te llegaron a corregir y te basas en las correcciones de tus compañeros pero no sabes por que lado ir. Tambien cuando nos tocaba con algun otro profe de la otra comi nos corrigen algo que en nuestra comi dijeron que esta bien y no sabes que consejo seguir", "capaz estaría bueno, a veces empezar a corregir por los que ven que van medio medio o que nunca les corrigieron, porque a veces también no dan los tiempos para corregir a todos, no tengo otra recomendacion, considero que se manejan muy bien", "Esta buenisimo cuando pasa por cada comi  y nos corrige, quisiera que este mucho masss ya que siempre esta bueno escuchar sus consejos 💗", "Lean", "me marco mucho porque no te corrige solo el tp, sino que también nos da consejos que nos sirven para nuestro futuro, como diseñadores y para la vida laboral. Me encanta su manera de explicar porque te recontra transmite como ve él el diseño y me hace ver muchas cosas de otra manera, qué capaz al principio no me parecían tan interesantes. Aprendi mucho no sólo por lo que me corrige, sino que también por su experiencia siendo diseñador. Tambien cuando corrige algo que no está funcionando te lo dice obviamente pero te explica por qué no funciona no como esos profesores que te dicen que eso está feo y ya está.  Los quiero a todos los profes, pero estoy muy contenta de qué termine quedando en la comi de Lean jajaja, para mi uno de los profes mas capos de mi carrera realmente", "La verdad que el ambiente de toda la cursada fue muy lindo. Está bueno cuando nos tienen que corregir otros profesores porque no nos quedamos solo con una opinión y los conocemos más. Siento que se armó una linda relación entre los alumnos y los profesores y eso hizo que la cursada fuera mucho más linda, la verdad que todos los profes y jtp son lo más y muy lindo haberlos tenido🥹 "], ["4/12/2026 11:45:16", "Sí", "Si", "3", "3", "3", "5", "No entendiste bien las correcciones en el taller", "3", "Te volverías a anotar", "2", "5", "2", "3", "5", "4", "3", "2", "2", "TP2 - Web", "TP4 - Evento", "Mas foco en decisiones de ux/ui, no tanto foco en la investigación ", "-", "2", "Más tiempo., Comunicación más clara., Más clases especiales por temas.", "3", "Comisión Caro, Joaco y Juli", "2", "2", "2", "1", "1", "Mas organizacion y comunicación entre profesores de las comisiones. Cada uno da una devolucion diferente y confunden en las clases generales. ", "Correcciones mas claras, mas comunicación entre profes porque se contradicen. Cosas que nuncs te corrigen y después te la mencionan a una clase de la entrega o cosas que en una clase estaban bien, para la otra estaban mal. Esas cuestiones a mejorar porque generan confusión.", "Mas organizacion para los pedidos, asi evitamos dudas entre compañeros y tantos mensajes en el foro. Tener medidas claras, forma de presentación especifica, etc. Sobre todo para el ultimo TP que surgieron muchas dudas con las medidas de cada elemento en el panel. ", "Joaco", "Sabe mucho y hace correcciones muy puntuales. Buenas sugerencias y presta atencion a muchos detalles. Me pareció el más claro. ", ""], ["4/12/2026 11:48:52", "Sí", "Si", "5", "4", "1", "1", "No pudiste dedicarle el tiempo necesario", "1", "Te volverías a anotar", "4", "4", "5", "5", "4", "5", "5", "5", "3", "TP4 - Evento", "TP0 - Banner", "Creo que a lo largo de los niveles (vengo de 1) se varia entre los temas, capaz alguno se repite pero se profundiza en otros niveles. Por ej hicimos rediseño de packaging en 1, ahora hicimos un packaging y marca de 0, lo mismo con app que hicimos en nivel 2, este año volvimos a hacer, con mucho mas desarrollo", "Creo que los trabajos que se dan nos dan una buena base, lo demás siento que es mucho mas de nicho, A mi personalmente me gusta mucho editorial, pero se ve mas en tipo o en 1 hicimos algo pequeño de edito", "4", "Más tiempo.", "5", "Comisión Caro, Joaco y Juli", "5", "4", "4", "5", "5", "Nomas a veces fue algo confuso entre nosotros cuando nos daban alguna bajada (por ejemplo con los post de esta ultima entrega, todavia no me quedo claro cuantos eran ajaka) por que en la web decia algo, en nuestra comi decian cosas distintas y en la otra comi lo mismo. solo me paso en este tp que me fue bastante confuso por que todos teniamos distinto info, lo demas joya!", "", "gracias por las webs!! muy copadas", "Juli", "todos, pero con juli corregi siempre o casi siempre por que me gusto mucho su manera de corregir o por lo menos a mi, una capa!!", "Creo que para todos en general, pero al tener edades parecidas a las nuestras creo que lo hizo mas llevadera la cursada, pero por que más allá de que eran mis profes, los senti muy cercanos en la manera de vincularnos c todos, mas tratados como pares y eso creo que da como un lugar más comodo a la hora de cursar"], ["4/12/2026 11:49:58", "No", "No", "2", "2", "1", "1", "No pudiste dedicarle el tiempo necesario", "1", "Te volverías a anotar", "5", "4", "3", "5", "2", "5", "2", "5", "3", "TP4 - Evento", "TP0 - Banner", ".", ".", "3", "Más tiempo.", "4", "Comisión Lean, Tincho y Chiara", "3", "1", "2", "2", "3", "Muy buenos los tps y el nivel de estos. Pero el tp final bajen un poco con lo que piden para montar, capaz que ni les importa, pero cuiden un poco el bolsillo del alumno!! El resto todo excelente", "Los docentes muy buenos y se notaba que les gustaba enseñar (no abundan profes asi en la facultad jaja). Tal vez, con todo respeto, estaria mejor que haya más docentes experimentados y no tantos ayudantes,. ", "Usar más el campus para la consignas o tenerlas ya elaboradas de antemano, porque se notaba que a veces las hacian sobre la marcha. El resto excelente, pocos son los jtp que se involucran mucho en la cursada y son bastante activos, dan teoricas buenas y funcionan como un profe más.", "Lean", "Se involucraba en los tps a la hora de corregir, no era una correcion superficial. Además, se nota le gusta enseñar y eso tambien esta bueno", "."], ["4/12/2026 12:10:53", "Sí", "Si", "2", "2", "1", "2", "No pudiste dedicarle el tiempo necesario", "1", "Te volverías a anotar", "5", "3", "2", "3", "4", "5", "2", "5", "2", "TP1 - Packaging", "TP4 - Evento", "autocorrecciones?", "afiche o algún diseño editorial capaz", "4", "Más tiempo., Comunicación más clara.", "4", "Comisión Caro, Joaco y Juli", "5", "2", "2", "2", "5", "Capaz ponerse de acuerdo entre comisiones sobre los criterios de evaluación porque nos pasaba mucho hablando en el grupo general que en una comi se decía una cosa o se daba una pauta y en la otra era todo lo contrario. Más que nada unificar esos criterios y reglas entre comisiones para una comunicación más clara. También creo que debería haber habido más clases virtuales, más que nada en el tp de la app del jardín botánico o en clases relacionadas con proyectos digitales. Es mucha la plata que se gasta imprimiendo clase a clase y el tiempo que se invierte yendo a FADU y algunas clases (no todas, porque el taller es importantísimo) se prestaban a la virtualidad. ", "Para nada, me parece que mis profes fueron excelentes, siempre se les notó dispuestes a corregir, ayudar y guiar a cada une de nosotres. Nos hacían participar, se dejaban espacio entre elles también para poder recibir distintos puntos de vista y demás. Muy contenta con las clases y el laburo en comisiones, de verdad gracias por todo. De las mejores experiencias con profesores que he tenido. Muy buena onda y se nota lo mucho que saben", "Me hubiera gustado ver los tps en el campus con un poco más de anticipación para poder ver bien los criterios y condiciones. Me encuentro con que las fechas de las clases son muy importantes para poder ir avanzando con el proceso. Más allá de eso muy buena la predisposición del JTP, presente en caso de que necesitemos ayuda/correcciones extras o sacarnos dudas. Gracias", "Caro", "Tengo entendido que es su primer año como profe en Belluccia y la verdad me sorprende. Increíble desde el día 1. La forma de hablar, de comunicar, de ver cosas en las correcciones que jamás me hubiera imaginado. Quedé MUY impresionada. Se nota que sabe un montón, que es buena en lo que hace. Siempre vino con la mejor de las ondas, muy atenta, muy preocupada en y por nosotres, cariñosa, queriendo vernos brillar. Muy agradecida con todos los profes que me tocaron pero en especial con Caro. Me gustaría tenerla en diseño 4 si fuera posible jaja pero bueno. Mención especial a Joaco y Juli que además de dar altas correcciones, nos buscaban refes y le subían la onda a las clases siempre. Les deseo realmenete lo mejor a todes", "Medio que ya todas mis respuestas fueron mensajes para les profes pero básicamente gracias a todes. Tuve un gran año, me parece que todo el equipo es excelente, en calidad humana y gráfica. Fue mi mejor año facultativo y no creo que haya sido casualidad. "], ["4/12/2026 12:15:11", "Sí", "Cerca", "1", "2", "3", "3", "No pudiste dedicarle el tiempo necesario", "1", "Te volverías a anotar", "4", "3", "5", "3", "3", "5", "5", "5", "5", "TP4 - Evento", "TP2 - Web", " ", " ", "4", "Comunicación más clara., Más clases especiales por temas., Devoluciones más puntuales en las preentregas", "5", "Comisión Caro, Joaco y Juli", "5", "4", "5", "5", "5", "", "", "", "Lean", "", ""], ["4/12/2026 12:16:24", "Sí", "Si", "2", "2", "2", "3", "No pudiste dedicarle el tiempo necesario", "2", "Te volverías a anotar", "4", "3", "4", "3", "3", "4", "5", "4", "5", "TP4 - Evento", "TP0 - Banner", "Quizas algo mas editorial", "Quizas darle más tiempo a lo conceptual. Encontrar un “chiste” o concepto que te guíe el ", "4", "Más referentes por parte de la cátedra., Más clases especiales por temas.", "4", "Comisión Lean, Tincho y Chiara", "5", "5", "4", "4", "4", "Más correcciones por temas para poder irnos todos con una punta para seguir. Creo que en el TP grupal hubiese sido más eficiente usar tiempo de taller para avanzar con prototipo o presentación en vez de casi todas las clases escuchar las presentaciones de todos los grupos. En cada mesa ir avanzando mientras los profes pasan a corregir. ", "Me gustó mucho estar con Lean, Chiari y Tincho! Graciass por las correcciones y la buena onda siempre", "Lo más Juanma! ", "Juanma", "Mostró un lugar cercano con los alumnos, siempre con buena onda y respeto (que no se ve en todas las cátedras). Me gustaron mucho sus teóricas de IA y de UX. ", "Gracias a Lean, Chiari y Tincho por la hermosa cursada. Fue un placer escuchar sus correcciones y sus chistes ;) "], ["4/12/2026 12:18:31", "Sí", "No", "3", "3", "5", "3", "No entendiste bien los enunciados de los ejercicios ni sus objetivos", "3", "No te volverías a anotar", "2", "3", "2", "3", "3", "4", "1", "3", "2", "TP3 - UX/UI", "TP4 - Evento", "-", "-", "2", "Comunicación más clara., Más clases especiales por temas., Correcciones por grupos/temas", "3", "Comisión Caro, Joaco y Juli", "2", "1", "2", "1", "1", "Organización, información clara (en consignas y en comisiones, a veces en comis habian bajadas distintas y nos mareabamos), correcciones en grupos reducidos (con las dos comisiones se hace largo y no siento que me aporte mucho)", "Tuve momentos donde me sentí muy desmotivada y triste, me costó arrancar o llegar bien con mis tps porque las correcciones tal vez me bajoneaban mucho, entiendo que tienen que destacar lo malo, pero a veces no me decian nada bueno y eso me desmotivó un montón. En definitiva, como recomendación, intentar ver ambos lados de ser posible (lo acertado y lo que hay que ajustar). Añado que Joaco le puso toda la onda en las correcciones y Juli siempre me dió una respuesta cuando la necesité.", "Estuvo muy bueno el github con la consigna del TP4 pero, al no tener información actualizada o diferencias con lo que se hablaba en clase, se volvia confuso y al final no me pude apoyar al 100 en esta herramienta. Lo mismo me pasó con los otros tps, información poco clara o nula, llevando a que avance por lo que yo entendí a veces", "Juli", "", ""], ["4/12/2026 12:26:17", "Sí", "No", "2", "3", "3", "2", "No pudiste dedicarle el tiempo necesario", "1", "Te volverías a anotar", "4", "3", "5", "4", "3", "3", "3", "5", "5", "TP1 - Packaging", "TP0 - Banner", "Algo mas tipográfico", "Diseño de libros, ", "4", "Comunicación más clara., Más clases y teóricas generales., Más clases especiales por temas.", "5", "Comisión Lean, Tincho y Chiara", "4", "3", "3", "4", "5", "Consignas mas claras", "Me hubiese gustado que pongan anotaciones individuales cuando subimos los tps en el miro", "Pegar todos los post-it antes de corregir individualmente", "Caro", "", "Me hicieron sentir como si estuviese en familia (lo que no pasa en las otras catedras) gracias por todo y los quiero mucho  <3"], ["4/12/2026 13:04:29", "No", "", "3", "1", "5", "3", "No entendiste bien los enunciados de los ejercicios ni sus objetivos", "2", "No te volverías a anotar", "2", "3", "1", "2", "3", "3", "2", "3", "2", "TP3 - UX/UI", "TP2 - Web", "no tengo idea", "En cuestion a los temas y ejercicios, estaría bueno que la IA no sea el canal en el que se realiza un ejercicio. Por ejemplo, habia un tema en el tp de web que todas las paginas se parecían entre sí", "4", "Más tiempo., Comunicación más clara.", "4", "Comisión Caro, Joaco y Juli", "3", "3", "1", "2", "1", "Que se organicen mejor y que se aclare bien la cantidad de piezas que tiene un ejercicio, que esas piezas no cambien o no se agreguen con el paso del tiempo", "Que no digan que venis bien y que solo hacen falta ajustes para que despues la nota final sea baja o desaprobada ", "Que agarre un calendario y ponga fechas claras de inicio, instancias y entregas finales", "Caro", "", ""], ["4/12/2026 13:30:58", "Sí", "Si", "1", "2", "3", "2", "No pudiste dedicarle el tiempo necesario", "1", "Te volverías a anotar", "5", "5", "5", "5", "3", "4", "2", "5", "3", "TP4 - Evento", "TP0 - Banner", "Creo que estan bien los de ahora, pasa que si venis de nivel 2 se vuelve medio repetitivo el de web, como que da paja jajaj ", "Como sugerencia en cuanto a la comunicacion era muy confuso que era obligatorio de la entrega y que no, o estaban mal las cosas en el github de juanma y se tardaban demasiadas clases en subir el brief del tp. si pudieran optimizar eso seria un gol! pq el resto es buenisimo!", "3", "Más tiempo., Comunicación más clara., Más clases especiales por temas., entiendo que somos muchos, pero a veces se arrastraban problemas muchas clases y te lo decian en la pre entrega recien :(", "5", "Comisión Caro, Joaco y Juli", "5", "3", "5", "4", "5", "La catedra me encanta! alla te voy pa nivel 4", "Mas clases por tema para que cada uno pueda llevarse una devolucion de su propio tp! y gracias por quedarse despues de clase para corregir mis dudas <333", "subi el brief y entregables la primer clase de largada de tp juanmaaaa", "Caro", "Fue con la que mas corregi a lo largo del año y su feedback me sirvio un monton para potenciar mis tps <3", "Gracias por siempre respetar el concepto que uno queria darle a su tp y hacerlo funcionar, por quedarse hasta post clase para resolver dudas y la buena onda de siempre! \nPd: Gracias Caro por tus palabritas el ultimo dia, van a ser mi motor para romperla en nivel 4! \n\nLos <3  - Valen Mariño!"]]};
+const $ = id => document.getElementById(id);
+const H = DATA.headers;
+const ALL = DATA.rows.map((r, i) => ({ r, i }));
+const COM = 26;
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const v = (r, i) => (r[i] || '').trim();
+const C1 = 'Caro, Joaco y Juli', C2 = 'Lean, Tincho y Chiara';
+const DOCENTES = ['Caro', 'Joaco', 'Juli', 'Lean', 'Tincho', 'Chiara'];
+const SHEET = 'https://docs.google.com/spreadsheets/d/1i-CxT_CHP8Zog5UN1L3tPQqgtFmCDkX309gjCW5RFsQ/edit?usp=sharing';
+let filt = 'all';
+const F = () => ALL.filter(o => filt === 'all' || v(o.r, COM).includes(filt === 'c1' ? C1 : C2));
+const vacio = t => !t || t.length < 3 || /^[\s.\-\\]+$/.test(t) || /^no tengo idea$/i.test(t);
+const textos = (L, j) => L.map(o => ({ o, t: v(o.r, j) })).filter(x => !vacio(x.t));
+const pct = (c, n) => n ? Math.round(100 * c / n) + '%' : '–';
+const SHADES = ['#e7e3d9', '#c9c3b5', '#9c978a', '#5f5b53', '#151513'];
+
+// ---- componentes ----
+function dona(frac, label, big) {
+  const dash = Math.max(0, Math.min(1, frac)) * 283;
+  return `<div class="dona"><svg viewBox="0 0 110 110">
+    <circle cx="55" cy="55" r="45" fill="none" stroke="var(--surface2)" stroke-width="12"/>
+    <circle cx="55" cy="55" r="45" fill="none" stroke="var(--accent)" stroke-width="12" stroke-linecap="butt"
+      stroke-dasharray="${dash} 283" transform="rotate(-90 55 55)"/>
+    <text x="55" y="61" text-anchor="middle" font-size="20" font-weight="800" fill="var(--ink)">${big}</text></svg>
+    <div>${label}</div></div>`;
+}
+// distribución de valores (1..max) como barra apilada
+function apilada(L, j, max) {
+  const vals = L.map(o => +v(o.r, j)).filter(x => x >= 1 && x <= max);
+  const n = vals.length || 1;
+  const m = vals.length ? vals.reduce((a, b) => a + b, 0) / vals.length : 0;
+  const segs = [];
+  for (let k = 1; k <= max; k++) {
+    const c = vals.filter(x => x === k).length;
+    if (c) segs.push(`<i title="${k}: ${c}" style="width:${100 * c / n}%;background:${SHADES[Math.round((k - 1) / (max - 1) * 4)]}"></i>`);
+  }
+  return { html: `<div class="tr">${segs.join('')}</div>`, avg: m ? m.toFixed(1) : '–' };
+}
+function filaLikert(L, j, nombre, max) {
+  const a = apilada(L, j, max);
+  return `<div class="hb"><div class="r"><div>${esc(nombre)}</div><div class="tr" style="display:flex">${a.html.replace(/^<div class="tr">|<\/div>$/g, '')}</div><div class="v">${a.avg}</div></div></div>`;
+}
+// barras por categoría
+function categorias(L, j, orden) {
+  const c = {};
+  L.forEach(o => { const x = v(o.r, j) || '(sin respuesta)'; c[x] = (c[x] || 0) + 1; });
+  let e = Object.entries(c);
+  e = orden ? e.sort((a, b) => orden.indexOf(a[0]) - orden.indexOf(b[0])) : e.sort((a, b) => b[1] - a[1]);
+  const n = L.length || 1, mx = Math.max(1, ...e.map(x => x[1]));
+  return e.filter(([k]) => k !== '(sin respuesta)').map(([k, x]) => `<div class="r"><div>${esc(k)}</div><div class="tr"><i style="width:${100 * x / mx}%;background:var(--ink)"></i></div><div class="v">${x} · ${pct(x, n)}</div></div>`).join('') || '<p class="empty">Sin datos.</p>';
+}
+// conteo por palabra clave en respuestas de selección múltiple
+function clavesMultiples(L, j, claves) {
+  const n = L.length || 1;
+  return claves.map(([nombre, re]) => {
+    const c = L.filter(o => re.test(v(o.r, j))).length;
+    return `<div class="r"><div>${esc(nombre)}</div><div class="tr"><i style="width:${100 * c / n}%;background:var(--ink)"></i></div><div class="v">${c}</div></div>`;
+  }).join('');
+}
+function lista(items, extra) {
+  return items.map(x => `<div class="q">${esc(x.t)}<small>#${x.o.i + 1}${extra ? ' · ' + esc(extra(x)) : ''}</small></div>`).join('') || '<p class="empty">Sin respuestas para mostrar.</p>';
+}
+
+// ---- secciones ----
+function renderAlumnos() {
+  const L = F(), n = L.length;
+  const trab = L.filter(o => v(o.r, 1) === 'Sí').length;
+  const diseno = L.filter(o => /^(Si|Sí|Cerca)$/i.test(v(o.r, 2))).length;
+  const volv = L.filter(o => v(o.r, 9).startsWith('Te volverías')).length;
+  const costo = L.filter(o => v(o.r, 7).startsWith('No pudiste')).length;
+  $('alumnos-resumen').innerHTML = n
+    ? `De ${n} respuestas, ${trab} trabajan mientras cursan. ${volv} se volverían a anotar, y ${costo} dicen que lo que más les costó fue no poder dedicarle el tiempo necesario.`
+    : 'Sin respuestas para esta comisión.';
+  $('donas-alumnos').innerHTML =
+    dona(n ? trab / n : 0, 'trabajan', pct(trab, n)) +
+    dona(n ? diseno / n : 0, 'su trabajo es de diseño o está cerca', pct(diseno, n)) +
+    dona(n ? volv / n : 0, 'se volverían a anotar', pct(volv, n)) +
+    dona(n ? costo / n : 0, 'dicen que el tiempo fue lo que más les costó', pct(costo, n));
+  $('h-tiempo').innerHTML = categorias(L, 4, ['1', '2', '3', '4']);
+  $('h-notas').innerHTML = categorias(L, 5, ['1', '2', '3', '4', '5']);
+  $('h-diseno').innerHTML = categorias(L, 2, ['Si', 'Cerca', 'No', '']);
+  $('h-problema').innerHTML = categorias(L, 7);
+}
+
+function renderCursada() {
+  const L = F();
+  // [columna, nombre, etiqueta del 1, etiqueta del 5, menor = mejor, neutro = el 3 es lo ideal]
+  const items = [
+    [3, 'Aprendizaje frente a marzo', 'Importante / provechoso', 'Insuficiente', true, false],
+    [6, 'Después de clases y correcciones', 'Sabías cómo iba tu trabajo', 'Te ibas desorientado', true, false],
+    [8, 'Clima del taller', 'Bueno / agradable', 'Tenso / desagradable', true, false],
+    [10, 'Año de cursada en general', 'Malísimo', 'Excelente', false, false],
+    [11, 'Exigencia de la cátedra', 'Deficiente', 'Demasiado', false, true],
+    [12, 'Contenidos de teóricas y material', 'No aprendí nada nuevo', 'Excelente aporte', false, false],
+    [13, 'Tiempo en el taller', 'Se desaprovecha demasiado', 'Muy bien aprovechado', false, false],
+    [14, 'Dificultad de los ejercicios', 'Demasiado fácil', 'Demasiado exigente', false, true],
+    [15, 'Ayuda de otras materias', 'Nada', 'Un montón', false, false],
+    [16, 'Claridad de pautas y objetivos', 'Poco claras', 'Súper claras', false, false],
+    [18, 'Comunicación y soporte de la cátedra', 'No hay comunicación', 'Excelente comunicación', false, false]
+  ];
+  // Paleta: rojo = lo peor, verde = lo mejor. Para exigencia y dificultad, verde = el 3 (equilibrio).
+  const PAL_POS = ['#b3261e', '#e9a48f', '#d9d5ca', '#8fcdb2', '#1f8a70'];
+  const PAL_NEU = ['#b3261e', '#e9a48f', '#1f8a70', '#e9a48f', '#b3261e'];
+  const TXT = ['#ffffff', '#151513', '#151513', '#151513', '#ffffff'];
+  const color = (k, menorMejor, neutro) => {
+    if (neutro) return PAL_NEU[k - 1];
+    const p = menorMejor ? 6 - k : k;
+    return PAL_POS[p - 1];
+  };
+  const txt = (k, menorMejor, neutro) => {
+    const c = color(k, menorMejor, neutro);
+    return TXT[PAL_POS.indexOf(c) >= 0 ? PAL_POS.indexOf(c) : PAL_NEU.indexOf(c)];
+  };
+  const leyenda = `<div class="leyenda">
+    <span><i style="background:#1f8a70"></i>Lo mejor</span>
+    <span><i style="background:#8fcdb2"></i></span>
+    <span><i style="background:#d9d5ca"></i>Punto medio</span>
+    <span><i style="background:#e9a48f"></i></span>
+    <span><i style="background:#b3261e"></i>Lo peor</span>
+    <span class="nota">Cada tramo muestra cuántas personas eligieron ese valor. El promedio está a la derecha.</span>
+  </div>`;
+  const filas = items.map(([j, nombre, bajo, alto, menorMejor, neutro]) => {
+    const vals = L.map(o => +v(o.r, j)).filter(x => x >= 1 && x <= 5);
+    const n = vals.length;
+    const m = n ? (vals.reduce((a, b) => a + b, 0) / n) : 0;
+    const segs = [1,2,3,4,5].map(k => {
+      const c = vals.filter(x => x === k).length;
+      if (!c) return '';
+      const w = 100 * c / n;
+      return `<div class="seg" style="width:${w}%;background:${color(k, menorMejor, neutro)};color:${txt(k, menorMejor, neutro)}" title="${k}: ${c} respuestas">${w > 6 ? c : ''}</div>`;
+    }).join('');
+    const tags = (menorMejor ? ' <span class="tagm">menor = mejor</span>' : '') + (neutro ? ' <span class="tagm">3 = equilibrio</span>' : '');
+    return `<div class="frow"><div class="fl">${esc(nombre)}${tags}</div><div class="fb">${segs || '<span class="empty">Sin datos</span>'}</div><div class="fa">${n ? m.toFixed(1) : '–'}</div><div class="ext"><span>1 · ${esc(bajo)}</span><span>5 · ${esc(alto)}</span></div></div>`;
+  }).join('');
+  $('likert-cursada').innerHTML = leyenda + filas;
+}
+
+function renderTPs() {
+  const L = F();
+  const tps = ['TP0 - Banner', 'TP1 - Packaging', 'TP2 - Web', 'TP3 - UX/UI', 'TP4 - Evento'];
+  $('h-tp-mas').innerHTML = categorias(L, 19, tps);
+  $('h-tp-menos').innerHTML = categorias(L, 20, tps);
+  $('likert-tps').innerHTML =
+    filaLikert(L, 17, 'Interés de los TPs', 5) +
+    filaLikert(L, 23, 'Conformes con sus entregas', 5) +
+    filaLikert(L, 25, 'Probable que suban una entrega al portfolio', 5);
+  $('h-ayuda').innerHTML = clavesMultiples(L, 24, [
+    ['Más tiempo', /más tiempo/i],
+    ['Comunicación más clara', /comunicaci[oó]n m[aá]s clara/i],
+    ['Clases especiales por tema', /clases especiales|por tema/i],
+    ['Más referentes', /referentes/i],
+    ['Más charlas de especialistas', /charlas/i],
+    ['Devoluciones más puntuales', /devoluciones|correcciones por/i]
+  ]);
+  $('lista-temas').innerHTML = lista(textos(L, 21).map(x => x), null);
+  $('lista-extra').innerHTML = lista(textos(L, 22), null);
+}
+
+function renderProfes() {
+  const L = F();
+  const c1 = ALL.filter(o => v(o.r, COM).includes(C1)), c2 = ALL.filter(o => v(o.r, COM).includes(C2));
+  const metricas = [[27, 'Desempeño docente', 5], [18, 'Comunicación y soporte', 5], [16, 'Claridad de pautas', 5], [23, 'Conformidad con entregas', 5], [10, 'Año en general', 5]];
+  const prom = (G, j) => { const x = G.map(o => +v(o.r, j)).filter(n => n > 0); return x.length ? x.reduce((a, b) => a + b, 0) / x.length : 0; };
+  const volvPct = G => G.length ? G.filter(o => v(o.r, 9).startsWith('Te volverías')).length / G.length : 0;
+  const filas = metricas.map(([j, nombre]) => {
+    const a = prom(c1, j), b = prom(c2, j);
+    return `<div class="r cmprow">
+      <div>${nombre}</div>
+      <div class="pair">
+        <div class="barrow"><div class="bt"><i style="display:block;height:100%;width:${a / 5 * 100}%;background:var(--ink)"></i></div><span>${a ? a.toFixed(1) : '–'}</span></div>
+        <div class="barrow"><div class="bt"><i style="display:block;height:100%;width:${b / 5 * 100}%;background:var(--accent)"></i></div><span>${b ? b.toFixed(1) : '–'}</span></div>
+      </div></div>`;
+  }).join('');
+  const volvRow = `<div class="r cmprow">
+      <div>Volverían a anotarse</div>
+      <div class="pair">
+        <div class="barrow"><div class="bt"><i style="display:block;height:100%;width:${volvPct(c1) * 100}%;background:var(--ink)"></i></div><span>${pct(c1.filter(o => v(o.r, 9).startsWith('Te volverías')).length, c1.length)}</span></div>
+        <div class="barrow"><div class="bt"><i style="display:block;height:100%;width:${volvPct(c2) * 100}%;background:var(--accent)"></i></div><span>${pct(c2.filter(o => v(o.r, 9).startsWith('Te volverías')).length, c2.length)}</span></div>
+      </div></div>`;
+  $('cmp-comisiones').innerHTML = `<div style="display:flex;gap:16px;font:400 12px var(--mono);color:var(--ink2)"><span><i style="display:inline-block;width:12px;height:12px;background:var(--ink)"></i> ${C1} (${c1.length})</span><span><i style="display:inline-block;width:12px;height:12px;background:var(--accent)"></i> ${C2} (${c2.length})</span></div>` + filas + volvRow;
+
+  const otra = (G, j) => G.filter(o => !vacio(v(o.r, j)));
+  $('com1').innerHTML = lista(textos(c1, 33), null) ;
+  $('com2').innerHTML = lista(textos(c2, 33), null);
+  $('jtp').innerHTML = lista(textos(L, 34), null);
+
+  $('profes').innerHTML = DOCENTES.map(d => {
+    const votos = L.filter(o => v(o.r, 35) === d);
+    const dichos = votos.map(o => ({ o, t: v(o.r, 36) })).filter(x => !vacio(x.t));
+    const menc = L.filter(o => !votos.includes(o)).map(o => {
+      const j = [21, 22, 32, 33, 34, 36, 37].find(j => new RegExp(d, 'i').test(v(o.r, j)));
+      return j ? { o, t: v(o.r, j), j } : null;
+    }).filter(Boolean);
+    const hay = votos.length || menc.length;
+    if (!hay) return '';
+    return `<div class="card ${votos.length ? 'doc-main' : ''}">
+      <h3>${d}</h3>
+      <div class="mono">${votos.length} ${votos.length === 1 ? 'vez' : 'veces'} elegido como "el que más marcó"</div>
+      <div class="quotes">${dichos.map(x => `<div class="q">${esc(x.t)}<small>#${x.o.i + 1}</small></div>`).join('')}
+      ${menc.slice(0, 3).map(m => `<div class="q">${esc(m.t)}<small>#${m.o.i + 1} · ${esc(H[m.j])}</small></div>`).join('')}</div>
+    </div>`;
+  }).join('') || '<p class="empty">Sin datos para esta comisión.</p>';
+}
+
+function renderMensajes() {
+  const L = F();
+  const m = textos(L, 37);
+  $('mensajes').innerHTML = m.map(x => `<div class="msg">${esc(x.t)}<small>#${x.o.i + 1} · ${esc(v(x.o.r, COM))}</small></div>`).join('') || '<p class="empty">Sin mensajes para esta comisión.</p>';
+}
+
+function renderMarco() {
+  const L = F();
+  const nombres = { Caro: 'Caro', Joaco: 'Joaco', Juli: 'Juli', Lean: 'Lean', Juanma: 'Juanma (JTP)' };
+  const votos = Object.keys(nombres).map(k => ({ k, n: L.filter(o => v(o.r, 35) === k).length }))
+    .filter(x => x.n > 0).sort((a, b) => b.n - a.n);
+  const mx = Math.max(1, ...votos.map(x => x.n));
+  const total = votos.reduce((a, x) => a + x.n, 0) || 1;
+  $('h-marco').innerHTML = votos.map(x => `<div class="r"><div>${esc(nombres[x.k])}</div><div class="tr"><i style="width:${100 * x.n / mx}%;background:var(--accent)"></i></div><div class="v">${x.n} · ${Math.round(100 * x.n / total)}%</div></div>`).join('') || '<p class="empty">Sin votos para esta comisión.</p>';
+  $('marco-detalle').innerHTML = votos.map(x => {
+    const dichos = L.filter(o => v(o.r, 35) === x.k).map(o => ({ o, t: v(o.r, 36) })).filter(d => !vacio(d.t));
+    return `<div class="card"><h3>${esc(nombres[x.k])}</h3><div class="mono">${x.n} ${x.n === 1 ? 'voto' : 'votos'}</div>` +
+      (dichos.map(d => `<div class="q">${esc(d.t)}<small>#${d.o.i + 1}</small></div>`).join('') || '<p class="empty">Sin comentarios.</p>') + '</div>';
+  }).join('');
+}
+
+function refresh() {
+  renderAlumnos(); renderCursada(); renderTPs(); renderProfes(); renderMarco(); renderMensajes();
+}
+
+// ---- inicialización ----
+$('fcom').innerHTML = '<option value="all">Todas las comisiones</option><option value="c1">' + C1 + '</option><option value="c2">' + C2 + '</option>';
+$('fcom').onchange = e => { filt = e.target.value; refresh(); };
+const links = [...document.querySelectorAll('#nav a')];
+const io = new IntersectionObserver(es => es.forEach(en => {
+  if (en.isIntersecting) links.forEach(a => a.toggleAttribute('aria-current', a.dataset.s === en.target.id) || a.removeAttribute('aria-current'));
+}), { rootMargin: '-40% 0px -55% 0px' });
+document.querySelectorAll('main section').forEach(s => io.observe(s));
+refresh();
+</script>
+</body>
+</html>
